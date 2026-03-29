@@ -1,0 +1,55 @@
+[
+  {
+    "id": "liq_init",
+    "name": "Liquidez inicial",
+    "description": "Añadir liquidez al par TOKEN/SOL en Raydium",
+    "enabled": false,
+    "actions": [
+      {
+        "kind": "addLiquidity",
+        "pair": "TOKEN_MINT/SOL_MINT",
+        "amountA": 150.0,
+        "amountB": 150.0
+      }
+    ],
+    "schedule": {
+      "kind": "once"
+    }
+  },
+  {
+    "id": "buy_loop",
+    "name": "Compras periódicas",
+    "description": "Comprar TOKEN con SOL cada N minutos via Raydium",
+    "enabled": false,
+    "actions": [
+      {
+        "kind": "swapBaseIn",
+        "pair": "SOL_MINT/TOKEN_MINT",
+        "amountIn": 0.01,
+        "minAmountOut": 0.0
+      }
+    ],
+    "schedule": {
+      "kind": "interval",
+      "everySeconds": 300
+    }
+  },
+  {
+    "id": "sell_stabilizer",
+    "name": "Ventas pequeñas estabilizadoras",
+    "description": "Vender pequeñas cantidades de TOKEN por SOL para estabilizar precio",
+    "enabled": false,
+    "actions": [
+      {
+        "kind": "swapBaseIn",
+        "pair": "TOKEN_MINT/SOL_MINT",
+        "amountIn": 0.005,
+        "minAmountOut": 0.0
+      }
+    ],
+    "schedule": {
+      "kind": "interval",
+      "everySeconds": 120
+    }
+  }
+]
